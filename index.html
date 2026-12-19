@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lion Air - We Make People Fly</title>
+    <meta
+      name="description"
+      content="Profil singkat Lion Air, layanan penerbangan, kota tujuan, dan kontak perusahaan."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,800&display=swap"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-merah: #c8102e;
+        --font-sans: "Barlow", Arial, sans-serif;
+      }
+
+      @layer base {
+        html {
+          scroll-behavior: smooth;
+        }
+
+        h1,
+        h2 {
+          font-weight: 800;
+          font-style: italic;
+          line-height: 1;
+        }
+
+        :focus-visible {
+          outline: 3px solid black;
+          outline-offset: 3px;
+        }
+
+        .bg-merah :focus-visible,
+        .bg-neutral-900 :focus-visible {
+          outline-color: white;
+        }
+
+        .kotak-cari :focus-visible {
+          outline-color: black;
+        }
+
+        input,
+        label,
+        select {
+          cursor: pointer;
+        }
+      }
+
+      .slide-2,
+      .slide-3 {
+        opacity: 0;
+        animation: slide-2 18s infinite;
+      }
+
+      .slide-3 {
+        animation-name: slide-3;
+      }
+
+      @keyframes slide-2 {
+        0%,
+        28% {
+          opacity: 0;
+        }
+        33%,
+        67% {
+          opacity: 1;
+        }
+        72%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes slide-3 {
+        0%,
+        61% {
+          opacity: 0;
+        }
+        66%,
+        95% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      #home:has(#jeda:checked) img {
+        animation-play-state: paused;
+      }
+
+      .slide-kota {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+      }
+
+      @media (min-width: 768px) {
+        .slide-kota::scroll-button(left) {
+          content: "←" / "Foto sebelumnya";
+          right: 64px;
+        }
+
+        .slide-kota::scroll-button(right) {
+          content: "→" / "Foto berikutnya";
+          right: 0;
+        }
+
+        .slide-kota::scroll-button(*) {
+          position: absolute;
+          top: -72px;
+          width: 52px;
+          height: 48px;
+          border: 0;
+          background: var(--color-merah);
+          color: white;
+          font-size: 24px;
+          cursor: pointer;
+        }
+
+        .slide-kota::scroll-button(*):hover {
+          background: black;
+        }
+
+        .slide-kota::scroll-button(*):active {
+          background: #404040;
+        }
+
+        .slide-kota::scroll-button(*):focus-visible {
+          outline: 3px solid black;
+          outline-offset: 3px;
+        }
+
+        .slide-kota::scroll-button(*):disabled {
+          background: #e5e5e5;
+          color: #525252;
+          cursor: not-allowed;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html,
+        .slide-kota {
+          scroll-behavior: auto;
+        }
+
+        .slide-2,
+        .slide-3 {
+          animation: none;
+        }
+
+        .tombol-jeda {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-neutral-900">
+    <!-- Header -->
+    <header class="border-t-8 border-merah">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 md:flex-row md:items-center md:justify-between"
+      >
+        <a href="#home" class="self-start">
+          <img
+            src="images/logo-lion-air.png"
+            alt="Lion Air"
+            width="228"
+            height="60"
+            class="h-11 w-auto"
+          />
+        </a>
+        <nav aria-label="Menu utama">
+          <ul class="flex flex-wrap gap-x-5 font-semibold md:gap-x-7">
+            <li>
+              <a
+                href="#home"
+                class="flex min-h-11 items-center hover:text-merah hover:underline active:text-black"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#about"
+                class="flex min-h-11 items-center hover:text-merah hover:underline active:text-black"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a
+                href="#services"
+                class="flex min-h-11 items-center hover:text-merah hover:underline active:text-black"
+                >Our Services</a
+              >
+            </li>
+            <li>
+              <a
+                href="#destinations"
+                class="flex min-h-11 items-center hover:text-merah hover:underline active:text-black"
+                >Destinations</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="flex min-h-11 items-center hover:text-merah hover:underline active:text-black"
+                >Contact Us</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home -->
+      <section
+        id="home"
+        class="relative flex min-h-[max(480px,calc(100svh-180px))] scroll-mt-48 flex-col justify-end border-b-8 border-merah bg-neutral-900 text-white sm:min-h-[max(480px,calc(100svh-136px))] md:min-h-[max(480px,calc(100svh-84px))]"
+      >
+        <div
+          class="absolute inset-x-0 top-0 h-[46%] overflow-hidden md:h-[65%] lg:h-[72%]"
+        >
+          <img
+            src="images/pesawat-soetta.jpg"
+            alt="Pesawat Boeing 737-900ER Lion Air parkir di Bandara Soekarno-Hatta"
+            width="1920"
+            height="1440"
+            fetchpriority="high"
+            class="absolute inset-0 size-full object-cover object-[70%_42%]"
+          />
+          <img
+            src="images/pesawat-lion-air.jpg"
+            alt="Pesawat Boeing 737-900ER Lion Air di landasan Bandara Ngurah Rai, Bali"
+            width="1920"
+            height="892"
+            class="slide-2 absolute inset-x-0 -top-[35%] h-[135%] w-full object-cover object-[85%_100%] md:top-0 md:h-full"
+          />
+          <img
+            src="images/pesawat-bagasi.jpg"
+            alt="Pesawat Boeing 737 Lion Air dan kereta bagasi di Bandara Ngurah Rai, Bali"
+            width="1920"
+            height="1073"
+            class="slide-3 absolute inset-0 size-full object-cover object-[80%_25%]"
+          />
+          <div
+            class="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-neutral-900 via-neutral-900/70 to-transparent"
+          ></div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-6xl px-5 pt-40 pb-8 md:pb-10">
+          <h1 lang="en" class="text-6xl lg:text-8xl">We Make People Fly</h1>
+          <p class="mt-4 max-w-xl text-lg">
+            Lion Air adalah maskapai penerbangan Indonesia yang melayani
+            perjalanan ke berbagai kota di dalam dan luar negeri.
+          </p>
+
+          <div
+            role="group"
+            aria-label="Cari penerbangan"
+            class="kotak-cari mt-6 grid grid-cols-2 items-end gap-3 bg-white p-4 text-neutral-900 md:grid-cols-[1fr_1fr_auto]"
+          >
+            <div>
+              <label for="asal" class="font-semibold">Dari</label>
+              <select
+                id="asal"
+                class="mt-1 block h-12 w-full border border-neutral-500 bg-white px-2 hover:border-black"
+              >
+                <option value="">Pilih kota</option>
+                <option>Balikpapan</option>
+                <option>Banjarmasin</option>
+                <option>Batam</option>
+                <option>Denpasar</option>
+                <option>Jakarta</option>
+                <option>Lombok</option>
+                <option>Makassar</option>
+                <option>Manado</option>
+                <option>Medan</option>
+                <option>Padang</option>
+                <option>Palembang</option>
+                <option>Pontianak</option>
+                <option>Surabaya</option>
+                <option>Yogyakarta</option>
+              </select>
+            </div>
+            <div>
+              <label for="tujuan" class="font-semibold">Ke</label>
+              <select
+                id="tujuan"
+                class="mt-1 block h-12 w-full border border-neutral-500 bg-white px-2 hover:border-black"
+              >
+                <option value="">Pilih kota</option>
+                <option>Balikpapan</option>
+                <option>Banjarmasin</option>
+                <option>Batam</option>
+                <option>Denpasar</option>
+                <option>Jakarta</option>
+                <option>Lombok</option>
+                <option>Makassar</option>
+                <option>Manado</option>
+                <option>Medan</option>
+                <option>Padang</option>
+                <option>Palembang</option>
+                <option>Pontianak</option>
+                <option>Surabaya</option>
+                <option>Yogyakarta</option>
+              </select>
+            </div>
+            <a
+              href="#destinations"
+              class="col-span-2 flex h-12 items-center justify-center bg-merah px-10 font-semibold text-white hover:bg-black active:bg-neutral-700 md:col-span-1"
+              >Cari</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about" class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div class="grid gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
+          <div>
+            <h2 class="text-4xl md:text-5xl">About Us</h2>
+            <p class="mt-6 text-lg leading-relaxed">
+              Lion Air mulai terbang pada tahun 2000. Sejak itu, kami
+              menghubungkan kota-kota di Indonesia supaya orang bisa pulang
+              kampung, bekerja, dan berlibur dengan pesawat.
+            </p>
+            <p class="mt-4 text-lg leading-relaxed">
+              Lion Air merupakan bagian dari Lion Group dan berkantor di Lion
+              Air Tower, Jakarta Pusat. Sebagian besar pesawat kami adalah
+              Boeing 737.
+            </p>
+          </div>
+          <dl class="self-end border-t-4 border-merah">
+            <div class="border-b border-neutral-300 py-4">
+              <dt class="text-neutral-600">Bidang usaha</dt>
+              <dd class="text-lg font-semibold">Transportasi udara</dd>
+            </div>
+            <div class="border-b border-neutral-300 py-4">
+              <dt class="text-neutral-600">Penerbangan pertama</dt>
+              <dd class="text-lg font-semibold">Tahun 2000</dd>
+            </div>
+            <div class="border-b border-neutral-300 py-4">
+              <dt class="text-neutral-600">Armada</dt>
+              <dd class="text-lg font-semibold">
+                Boeing 737-900ER, 737-800, 737 MAX 8, dan Airbus A330-300
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Our Services -->
+      <section id="services" class="bg-neutral-900 text-white">
+        <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <h2 class="text-4xl md:text-5xl">Our Services</h2>
+          <ul class="mt-10">
+            <li
+              class="grid gap-2 border-t border-neutral-600 py-6 md:grid-cols-[2fr_3fr] md:gap-12"
+            >
+              <h3 class="text-2xl font-semibold">Penerbangan penumpang</h3>
+              <p class="text-lg text-neutral-300">
+                Penerbangan berjadwal antarkota di Indonesia dan ke beberapa
+                kota di luar negeri.
+              </p>
+            </li>
+            <li
+              class="grid gap-2 border-t border-neutral-600 py-6 md:grid-cols-[2fr_3fr] md:gap-12"
+            >
+              <h3 class="text-2xl font-semibold">Bagasi prabayar</h3>
+              <p class="text-lg text-neutral-300">
+                Tambahan bagasi 5 sampai 30 kg per penumpang. Dibeli paling
+                lambat 6 jam sebelum keberangkatan.
+              </p>
+            </li>
+            <li
+              class="grid gap-2 border-t border-neutral-600 py-6 md:grid-cols-[2fr_3fr] md:gap-12"
+            >
+              <h3 class="text-2xl font-semibold">Web check-in</h3>
+              <p class="text-lg text-neutral-300">
+                Check-in sendiri lewat situs web, ponsel, atau mesin kiosk di
+                bandara.
+              </p>
+            </li>
+            <li
+              class="grid gap-2 border-t border-neutral-600 py-6 md:grid-cols-[2fr_3fr] md:gap-12"
+            >
+              <h3 class="text-2xl font-semibold">Charter dan kargo</h3>
+              <p class="text-lg text-neutral-300">
+                Penerbangan charter internasional dengan Airbus A330-300, serta
+                pengiriman kargo udara antarkota di Indonesia.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Destinations -->
+      <section id="destinations" class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <h2 class="text-4xl md:text-5xl">Destinations</h2>
+        <p class="mt-4 max-w-xl text-lg">
+          Beberapa kota yang bisa dituju bersama Lion Air.
+        </p>
+
+        <div class="relative mt-10">
+          <div
+            class="slide-kota flex gap-4"
+            role="region"
+            aria-label="Foto kota tujuan"
+            tabindex="0"
+          >
+            <figure class="w-[85%] shrink-0 snap-start lg:w-[70%]">
+              <img
+                src="images/denpasar.jpg"
+                alt="Pura Ulun Danu Bratan di tepi Danau Bratan, Bali"
+                width="1280"
+                height="853"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover object-[50%_12%] sm:aspect-video"
+              />
+              <figcaption class="mt-3">
+                <span class="text-2xl font-semibold">Denpasar</span>
+                <span class="block text-neutral-600"
+                  >Pura Ulun Danu Bratan, Bali</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="w-[85%] shrink-0 snap-start lg:w-[70%]">
+              <img
+                src="images/yogyakarta.jpg"
+                alt="Tugu Yogyakarta di tengah persimpangan jalan"
+                width="1280"
+                height="761"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover sm:aspect-video"
+              />
+              <figcaption class="mt-3">
+                <span class="text-2xl font-semibold">Yogyakarta</span>
+                <span class="block text-neutral-600">Tugu Yogyakarta</span>
+              </figcaption>
+            </figure>
+            <figure class="w-[85%] shrink-0 snap-start lg:w-[70%]">
+              <img
+                src="images/medan.jpg"
+                alt="Bagian depan Istana Maimun berwarna kuning di Medan"
+                width="1280"
+                height="960"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover sm:aspect-video"
+              />
+              <figcaption class="mt-3">
+                <span class="text-2xl font-semibold">Medan</span>
+                <span class="block text-neutral-600">Istana Maimun</span>
+              </figcaption>
+            </figure>
+            <figure class="w-[85%] shrink-0 snap-start lg:w-[70%]">
+              <img
+                src="images/surabaya.jpg"
+                alt="Jembatan Suramadu dilihat dari pantai"
+                width="1280"
+                height="857"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover sm:aspect-video"
+              />
+              <figcaption class="mt-3">
+                <span class="text-2xl font-semibold">Surabaya</span>
+                <span class="block text-neutral-600">Jembatan Suramadu</span>
+              </figcaption>
+            </figure>
+            <figure class="w-[85%] shrink-0 snap-start lg:w-[70%]">
+              <img
+                src="images/makassar.jpg"
+                alt="Bangunan dan taman di dalam Fort Rotterdam, Makassar"
+                width="1280"
+                height="852"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover sm:aspect-video"
+              />
+              <figcaption class="mt-3">
+                <span class="text-2xl font-semibold">Makassar</span>
+                <span class="block text-neutral-600">Fort Rotterdam</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="mt-10 border-t border-neutral-300 pt-6 text-lg">
+          <span class="font-semibold">Kota lainnya:</span>
+          Jakarta, Balikpapan, Banjarmasin, Batam, Lombok, Manado, Padang,
+          Palembang, dan Pontianak.
+        </p>
+      </section>
+
+      <!-- News -->
+      <section id="news" class="bg-neutral-100">
+        <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <h2 class="text-4xl md:text-5xl">News</h2>
+          <div class="mt-10 grid gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
+            <article class="border-t-4 border-merah pt-5">
+              <time datetime="2026-12-09" class="text-neutral-600"
+                >9 Desember 2026</time
+              >
+              <h3 class="mt-2 text-3xl font-semibold md:text-4xl">
+                <a
+                  href="https://www.lionair.co.id/tentang-kami/newsroom/2026/12/09/cari-destinasi-liburan-berbeda-gorontalo-punya-pesona-alam-yang-menanti-kini-terbang-langsung-dari-surabaya"
+                  class="hover:text-merah hover:underline active:text-black"
+                  >Surabaya ke Gorontalo kini bisa terbang langsung</a
+                >
+              </h3>
+              <p class="mt-4 text-lg leading-relaxed">
+                Mulai 11 Januari 2027, Lion Air terbang dari Surabaya ke
+                Gorontalo tanpa transit setiap Senin, Rabu, Jumat, dan Minggu.
+                Di Gorontalo, wisatawan bisa mengunjungi Taman Laut Olele, Pulau
+                Saronde, dan melihat hiu paus di Botubarani.
+              </p>
+            </article>
+            <div class="grid content-start gap-8">
+              <article class="border-t border-neutral-400 pt-5">
+                <time datetime="2026-12-07" class="text-neutral-600"
+                  >7 Desember 2026</time
+                >
+                <h3 class="mt-2 text-xl font-semibold">
+                  <a
+                    href="https://www.lionair.co.id/tentang-kami/newsroom/2026/12/07/lion-air-buka-penerbangan-langsung-makassar-%E2%80%93-pontianak-hubungkan-kalimantan-barat-dengan-sulawesi-maluku-dan-papua"
+                    class="hover:text-merah hover:underline active:text-black"
+                    >Rute langsung Makassar ke Pontianak dibuka</a
+                  >
+                </h3>
+                <p class="mt-2">
+                  Terbang setiap Senin, Rabu, Jumat, dan Minggu mulai 11 Januari
+                  2027.
+                </p>
+              </article>
+              <article class="border-t border-neutral-400 pt-5">
+                <time datetime="2026-11-30" class="text-neutral-600"
+                  >30 November 2026</time
+                >
+                <h3 class="mt-2 text-xl font-semibold">
+                  <a
+                    href="https://www.lionair.co.id/tentang-kami/newsroom/2026/11/30/lion-air-buka-rute-makassar-%E2%80%93-batam-hubungkan-indonesia-timur-dengan-kepulauan-riau-dan-sejumlah-kota-di-sumatera"
+                    class="hover:text-merah hover:underline active:text-black"
+                    >Makassar dan Batam terhubung tanpa transit</a
+                  >
+                </h3>
+                <p class="mt-2">
+                  Terbang setiap Selasa, Kamis, dan Sabtu mulai 22 Desember
+                  2026.
+                </p>
+              </article>
+            </div>
+          </div>
+          <a
+            href="https://www.lionair.co.id/tentang-kami/newsroom"
+            class="mt-8 inline-flex min-h-11 items-center font-semibold underline hover:text-merah hover:no-underline active:text-black"
+            >Semua berita di lionair.co.id</a
+          >
+        </div>
+      </section>
+
+      <!-- Contact Us -->
+      <section id="contact" class="bg-merah text-white">
+        <div
+          class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-12"
+        >
+          <div>
+            <h2 class="text-4xl md:text-5xl">Contact Us</h2>
+            <p class="mt-4 max-w-sm text-lg">
+              Untuk pertanyaan soal tiket dan jadwal, siapkan kode booking
+              sebelum menghubungi kami.
+            </p>
+          </div>
+          <dl class="grid gap-8 sm:grid-cols-2">
+            <div>
+              <dt class="font-semibold">WhatsApp (chat saja)</dt>
+              <dd>
+                <a
+                  href="https://wa.me/6281119380888"
+                  class="inline-flex min-h-11 items-center text-lg underline hover:no-underline active:text-neutral-200"
+                  >0811-1938-0888</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Email</dt>
+              <dd>
+                <a
+                  href="mailto:customercare@lionairgroup.com"
+                  class="inline-flex min-h-11 items-center text-lg underline hover:no-underline active:text-neutral-200"
+                  >customercare@lionairgroup.com</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Alamat</dt>
+              <dd class="mt-2 text-lg">
+                Lion Air Tower, Jl. Gajah Mada No. 7, Jakarta Pusat 10130
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Situs resmi</dt>
+              <dd>
+                <a
+                  href="https://www.lionair.co.id/"
+                  class="inline-flex min-h-11 items-center text-lg underline hover:no-underline active:text-neutral-200"
+                  >www.lionair.co.id</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-neutral-300">
+      <div class="mx-auto max-w-6xl px-5 py-10">
+        <p class="text-white">
+          Dibuat untuk tugas akhir CIT, bukan situs resmi Lion Air.
+        </p>
+        <details class="mt-2">
+          <summary
+            class="w-fit cursor-pointer py-3 hover:text-white hover:underline"
+          >
+            Sumber foto
+          </summary>
+          <p class="mt-1">
+            Semua foto dari Wikimedia Commons, ukurannya diperkecil dan sebagian
+            dipotong.
+          </p>
+          <ul class="mt-3 leading-loose">
+            <li>
+              Pesawat 1:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Lion_Air_Boeing_737-900ER_Soetta.jpg"
+                >Afrogindahood</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >
+            </li>
+            <li>
+              Pesawat 2:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Lion_Air_B737-9GP(ER)_(PK-LFI)_taxiing_at_Ngurah_Rai_Airport.jpg"
+                >Sabung.hamster</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >
+            </li>
+            <li>
+              Pesawat 3:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Lion_Air_Boeing_737_PK-LGU_Denpasar_2025_(01).jpg"
+                >Bahnfrend</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >
+            </li>
+            <li>
+              Denpasar:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg"
+                >CEphoto, Uwe Aranas</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >
+            </li>
+            <li>
+              Yogyakarta:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Tugu-Yogyakarta-02.jpg"
+                >CEphoto, Uwe Aranas</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >
+            </li>
+            <li>
+              Medan:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Istana_Maimun_Kota_Medan_17.jpg"
+                >Rafliyan18</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >
+            </li>
+            <li>
+              Surabaya:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Suramadu_Bridge_3.JPG"
+                >Sakurai Midori</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by/3.0/"
+                >CC BY 3.0</a
+              >
+            </li>
+            <li>
+              Makassar:
+              <a
+                class="underline hover:text-white"
+                href="https://commons.wikimedia.org/wiki/File:Fort_Rotterdam,_Makassar,_Indonesia_-_20100227-01.jpg"
+                >Sanko</a
+              >,
+              <a
+                class="underline hover:text-white"
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >
+            </li>
+          </ul>
+        </details>
+      </div>
+    </footer>
+  </body>
+</html>
