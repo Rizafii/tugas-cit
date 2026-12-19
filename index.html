@@ -164,11 +164,11 @@
   </head>
   <body class="bg-white text-neutral-900">
     <!-- Header -->
-    <header class="border-t-8 border-merah">
+    <header class="relative z-10 border-t-8 border-merah bg-white">
       <div
-        class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 md:flex-row md:items-center md:justify-between"
+        class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
       >
-        <a href="#home" class="self-start">
+        <a href="#home">
           <img
             src="images/logo-lion-air.png"
             alt="Lion Air"
@@ -177,8 +177,32 @@
             class="h-11 w-auto"
           />
         </a>
-        <nav aria-label="Menu utama">
-          <ul class="flex flex-wrap gap-x-5 font-semibold md:gap-x-7">
+        <button
+          id="tombol-menu"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="group peer -mr-2.5 flex size-11 cursor-pointer items-center justify-center hover:text-merah active:text-black md:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            aria-hidden="true"
+            class="size-7"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" class="group-aria-expanded:hidden" />
+            <path d="M5 5l14 14M19 5L5 19" class="hidden group-aria-expanded:inline" />
+          </svg>
+        </button>
+        <nav
+          id="menu"
+          aria-label="Menu utama"
+          class="absolute inset-x-0 top-full hidden border-y border-neutral-300 bg-white px-5 py-2 peer-aria-expanded:block md:static md:block md:border-0 md:p-0"
+        >
+          <ul class="font-semibold md:flex md:gap-x-7">
             <li>
               <a
                 href="#home"
@@ -223,7 +247,7 @@
       <!-- Home -->
       <section
         id="home"
-        class="relative flex min-h-[max(480px,calc(100svh-180px))] scroll-mt-48 flex-col justify-end border-b-8 border-merah bg-neutral-900 text-white sm:min-h-[max(480px,calc(100svh-136px))] md:min-h-[max(480px,calc(100svh-84px))]"
+        class="relative flex min-h-[max(480px,calc(100svh-84px))] scroll-mt-48 flex-col justify-end border-b-8 border-merah bg-neutral-900 text-white"
       >
         <div
           class="absolute inset-x-0 top-0 h-[46%] overflow-hidden md:h-[65%] lg:h-[72%]"
@@ -743,5 +767,31 @@
         </details>
       </div>
     </footer>
+
+    <script>
+      const tombolMenu = document.querySelector("#tombol-menu");
+
+      function aturMenu(buka) {
+        tombolMenu.setAttribute("aria-expanded", buka);
+      }
+
+      function menuTerbuka() {
+        return tombolMenu.getAttribute("aria-expanded") === "true";
+      }
+
+      tombolMenu.addEventListener("click", () => aturMenu(!menuTerbuka()));
+
+      document.addEventListener("click", (event) => {
+        const diLuar = !event.target.closest("header");
+        if (diLuar || event.target.closest("#menu a")) aturMenu(false);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuTerbuka()) {
+          aturMenu(false);
+          tombolMenu.focus();
+        }
+      });
+    </script>
   </body>
 </html>
